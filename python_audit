@@ -1,0 +1,27 @@
+from pathlib import Path
+
+content = '''#!/usr/bin/env python3
+from pathlib import Path
+import subprocess
+import sys
+
+here = Path(__file__).resolve().parent
+self_name = Path(__file__).name
+
+for py_file in sorted(here.glob("*.py")):
+    if py_file.name == self_name:
+        continue
+
+    print(f"==> Ejecutando {py_file.name}")
+    result = subprocess.run([sys.executable, str(py_file)], cwd=here)
+
+    if result.returncode != 0:
+        print(f"Fallo {py_file.name} con codigo {result.returncode}")
+        sys.exit(result.returncode)
+
+print("Listo.")
+'''
+
+path = Path("run_all_py.py")
+path.write_text(content, encoding="utf-8")
+print(f"saved {path.resolve()}")
